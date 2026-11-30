@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Chikuu ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="app">
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+        <div class="card login-card">
+            <span class="eyebrow">A LITTLE SECRET</span>
+            <h1>Welcome ♡</h1>
+            <p>Enter your secret password</p>
+            <input type="password" id="password" placeholder="Enter password">
+            <button onclick="unlockPage()">Unlock</button>
+            <p class="error" id="error"></p>
+        </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+        <div class="card">
+            <span class="eyebrow">A LITTLE QUIZ</span>
+            <h1>Let's see ♡</h1>
+
+            <div class="question">
+                <h3>01. To whom does Kanak love the most?</h3>
+                <button class="answer" onclick="reveal(this, 'Vanshik ♡')">Reveal Answer</button>
+            </div>
+
+            <div class="question">
+                <h3>02. When is Kanak's birthday?</h3>
+                <button class="answer" onclick="reveal(this, '02 October ♡')">Reveal Answer</button>
+            </div>
+
+            <div class="question">
+                <h3>03. What nickname did Vanshik give Kanak?</h3>
+                <button class="answer" onclick="reveal(this, 'Kidoo ♡')">Reveal Answer</button>
+            </div>
+
+            <button class="next-btn" onclick="goToPage(3)">Continue →</button>
+        </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page3">
+        <div class="card message-card">
+            <span class="eyebrow">A MESSAGE FOR YOU ♡</span>
+            <h1>Happiest New Yearrr!</h1>
+
+            <div class="message-content">
+                <p>Happiest New Yearrr, bestieee!!! 🥹❤️✨</p>
+
+                <p>6 years of us, and countless memories, laughs, craziness and little moments I'll always cherish. Can't believe we've come this far together! 🫶🏻</p>
+
+                <p>No matter how much time passes, you'll always be my favourite person to annoy, laugh with and share everything with. Thank you for being my constant and making life a little more beautiful.</p>
+
+                <p>Here's to more years of friendship, endless gossip, crazy memories and growing together. Love you loads, my forever person! 🥂💗</p>
+
+                <h2>6 years down, forever to gooo! ♾️</h2>
+            </div>
+
+            <button class="next-btn" onclick="goToPage(4)">Continue →</button>
+        </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4">
+        <div class="card countdown-card">
+            <span class="eyebrow">GET READY</span>
+            <h1 id="countdown">5</h1>
+        </div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page" id="page5">
+        <canvas id="fireworks"></canvas>
+
+        <div class="card final-card">
+            <h1>Happy New Year</h1>
+            <h2>Chikuu ❤️</h2>
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
