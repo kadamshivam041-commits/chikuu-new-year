@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little surprise for Chikuu ♡</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#f8e8d0;
+    background:radial-gradient(ellipse at 50% 0%,#25385d 0%,#101a31 45%,#080e1c 100%);
+    display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+  .stars{position:fixed;inset:0;pointer-events:none;background-image:
+    radial-gradient(2px 2px at 12% 18%,#f7d99d 98%,transparent),
+    radial-gradient(1px 1px at 28% 72%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 78% 22%,#f7d99d 98%,transparent),
+    radial-gradient(1px 1px at 88% 68%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 55% 12%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 42% 42%,#f7d99d 98%,transparent);
+    background-size:310px 270px;opacity:.75}
+  .card{position:relative;width:min(100%,520px);padding:34px 27px;border:1px solid rgba(239,202,145,.45);
+    border-radius:25px;background:rgba(10,17,32,.78);box-shadow:0 18px 70px #0008;text-align:center}
+  .moon{font-size:42px;margin-bottom:8px;filter:drop-shadow(0 0 16px #f2ce8d)}
+  h1{font-size:clamp(2rem,8vw,3.1rem);line-height:1.12;color:#f4d6a3;margin:8px 0 14px}
+  h2{font-size:1.55rem;color:#f4d6a3;margin:8px 0 14px}
+  p{line-height:1.75;color:#f2e4d2;font-size:1.04rem}
+  .sub{color:#c8c9d5;font-size:.95rem}
+  input{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #8c795e;background:#17243d;
+    color:#fff4e5;font-size:1rem;text-align:center;outline:none;margin:10px 0}
+  input:focus{border-color:#f2d39e;box-shadow:0 0 0 3px #f2d39e22}
+  button{border:0;border-radius:13px;padding:14px 22px;background:linear-gradient(135deg,#f2d39e,#c69a61);
+    color:#1b1a20;font-weight:bold;font-size:1rem;cursor:pointer;margin-top:8px}
+  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .error{min-height:22px;color:#ffb6b6;font-size:.9rem}
+  .hidden{display:none}
+  .divider{color:#d7b57f;letter-spacing:8px;margin:16px 0}
+  .signature{color:#f4d6a3;font-style:italic;margin-top:24px;font-size:1.1rem}
+  .heart{color:#efb9c7}
+  .small{font-size:.82rem;color:#aeb6c8;margin-top:22px}
+  .fade{animation:fade .8s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .glow{animation:glow 2.4s ease-in-out infinite alternate}
+  @keyframes glow{from{text-shadow:0 0 8px #f2d39e55}to{text-shadow:0 0 24px #f2d39e}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <section id="passwordScreen" class="fade">
+    <div class="moon">☾ ✦</div>
+    <p class="sub">A tiny New Year surprise is waiting for you...</p>
+    <h1 class="glow">A little surprise ♡</h1>
+    <p>But first, enter the secret password.</p>
+    <input id="password" type="password" placeholder="Enter password" autocomplete="off">
+    <button onclick="checkPassword()">Unlock my surprise ✨</button>
+    <div class="error" id="passwordError"></div>
+    <p class="small">A little secret, just for you.</p>
+  </section>
+
+  <section id="nameScreen" class="hidden fade">
+    <div class="moon">✧ ♡ ✧</div>
+    <h2>One little question...</h2>
+    <p>Who does Kanak love the most?</p>
+    <input id="name" type="text" placeholder="Enter your name" autocomplete="off">
+    <button onclick="checkName()">Let's see ♡</button>
+    <div class="error" id="nameError"></div>
+  </section>
+
+  <section id="wishScreen" class="hidden fade">
+    <div class="moon">☾ ✨</div>
+    <p class="sub">A little message, made just for you</p>
+    <h1 class="glow">Happy New Year,<br>Chikuu!!! ♡</h1>
+    <div class="divider">✦ ✧ ✦</div>
+    <p>Chikuuuu!! First of all, happiest New Yearrr! 🥹❤️</p>
+    <p>I hope 2027 brings you all the happiness, success, peace and love that you deserve. May all your little dreams come true, may you achieve everything you've been wishing for, and may you always have a reason to smile.</p>
+    <p>Thank you for being someone special. I hope we make more beautiful memories, share endless laughs, have silly conversations and create moments we'll always remember.</p>
+    <p>No matter what this year brings, always keep smiling, keep growing and never stop being you.</p>
+    <p><strong>And please remember, you are special to me.</strong> <span class="heart">♡</span></p>
+    <div class="divider">✦ ✧ ✦</div>
+    <h2>Once again,<br>HAPPY NEW YEAR CHIKUUU!!</h2>
+    <p class="signature">With lots of love,<br>Kanak ♡</p>
+    <p class="small">May this year be as lovely as the memories we make.</p>
+  </section>
+</main>
+<script>
+function show(id){
+  ['passwordScreen','nameScreen','wishScreen'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  const el=document.getElementById(id); el.classList.remove('hidden'); el.classList.add('fade');
+}
+function checkPassword(){
+  const v=document.getElementById('password').value;
+  if(v==='vanshik143'){show('nameScreen');}
+  else{document.getElementById('passwordError').textContent='Not quite! Try the secret password again ♡';}
+}
+function checkName(){
+  const v=document.getElementById('name').value.trim().toLowerCase().replace(/\s+/g,'');
+  if(v==='vanshik'){show('wishScreen');}
+  else{document.getElementById('nameError').textContent='That's not the name! Try again, special one 🤭';}
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')checkPassword()});
+document.getElementById('name').addEventListener('keydown',e=>{if(e.key==='Enter')checkName()});
+</script>
+</body>
+</html>
